@@ -1,0 +1,6 @@
+{
+  "name": "ask-once",
+  "version": "1.0.0",
+  "description": "Turns a vague or sloppy request, or a rough description of a finished project or goal, into one clear, token-efficient prompt that is ready to paste into any AI.",
+  "contextFileName": "SKILL.md"
+}

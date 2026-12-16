@@ -1,0 +1,21 @@
+{
+  "name": "ask-once",
+  "description": "Ask Once: turn vague prompts into one clear, token-saving prompt.",
+  "owner": {
+    "name": "Moaz-Khur"
+  },
+  "plugins": [
+    {
+      "name": "ask-once",
+      "source": "./",
+      "description": "Turns a vague or sloppy request, or a rough description of a finished project or goal, into one clear, token-efficient prompt that is ready to paste into any AI.",
+      "category": "workflow",
+      "tags": [
+        "prompt",
+        "prompt-engineering",
+        "prompt-optimizer",
+        "token-saving"
+      ]
+    }
+  ]
+}
