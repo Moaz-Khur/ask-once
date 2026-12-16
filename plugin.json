@@ -17,5 +17,6 @@
     "token-saving",
     "skills",
     "productivity"
-  ]
+  ],
+  "icon": "./assets/icon.png"
 }

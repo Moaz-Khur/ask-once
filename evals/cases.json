@@ -1,0 +1,92 @@
+[
+  {
+    "id": "task-01",
+    "workflow": "task rewrite",
+    "input": "hey can u fix my website its slow and also the contact form doesnt work sometimes, make it look better too but dont change the colors",
+    "checks": {
+      "must_include_any": [
+        "colo"
+      ]
+    },
+    "expect_questions": false
+  },
+  {
+    "id": "task-02",
+    "workflow": "task rewrite",
+    "input": "write something about our new pricing for customers, keep it short",
+    "checks": {
+      "must_include_any": [
+        "pricing",
+        "price"
+      ]
+    },
+    "expect_questions": false
+  },
+  {
+    "id": "project-01",
+    "workflow": "project brief",
+    "input": "i want something like when im done i have a little app on my phone where i can add what i spend, it shows a chart by category each month, works offline, and i dont want to sign up for anything",
+    "checks": {
+      "must_include_any": [
+        "offline"
+      ],
+      "must_include_all": [
+        "category"
+      ]
+    },
+    "expect_questions": false
+  },
+  {
+    "id": "project-02",
+    "workflow": "project brief",
+    "input": "need a cli tool that renames photos by the date they were taken and never overwrites anything",
+    "checks": {
+      "must_include_any": [
+        "overwrite",
+        "overwrit"
+      ]
+    },
+    "expect_questions": false
+  },
+  {
+    "id": "debug-01",
+    "workflow": "debug rewrite",
+    "input": "my script is broken, it crashes when i run it on the big file but works on small ones",
+    "checks": {
+      "must_include_any": [
+        "expected"
+      ]
+    },
+    "expect_questions": false
+  },
+  {
+    "id": "debug-02",
+    "workflow": "debug rewrite",
+    "input": "login button does nothing on safari sometimes",
+    "checks": {
+      "must_include_any": [
+        "safari"
+      ]
+    },
+    "expect_questions": false
+  },
+  {
+    "id": "compact-01",
+    "workflow": "compact mode",
+    "input": "short: make a readme for my python csv cleaner, it removes empty rows and trims spaces, needs install and usage sections",
+    "checks": {
+      "must_include_any": [
+        "install"
+      ],
+      "max_prompt_chars": 500
+    },
+    "expect_questions": false
+  },
+  {
+    "id": "underspecified-01",
+    "workflow": "underspecified",
+    "input": "translate it",
+    "checks": {},
+    "expect_questions": true
+  }
+]
