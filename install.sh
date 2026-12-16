@@ -1,18 +1,18 @@
 #!/bin/sh
-# Install Ask Once. POSIX sh, no dependencies.
+# Install Ask Once so it works automatically, with no command needed. POSIX sh, no dependencies.
 #
 # In a project (run from the project folder):
 #   sh install.sh              auto-detect the tools used in this folder, or ask
-#   sh install.sh --claude     .claude/skills/ask-once/SKILL.md
-#   sh install.sh --codex      .agents/skills/ask-once/SKILL.md
+#   sh install.sh --claude     append to CLAUDE.md (always on)
+#   sh install.sh --codex      append to AGENTS.md (always on)
 #   sh install.sh --cursor     .cursor/rules/ask-once.mdc
 #   sh install.sh --gemini     append to GEMINI.md
 #   sh install.sh --agents     AGENTS.md (create it, or append if it exists)
 #
 # For every project and session (user-level):
 #   sh install.sh --global            all tools, in your home folder
-#   sh install.sh --global --claude   ~/.claude/skills/ask-once/SKILL.md
-#   sh install.sh --global --codex    ~/.agents/skills/ask-once/SKILL.md and ~/.codex/AGENTS.md
+#   sh install.sh --global --claude   append to ~/.claude/CLAUDE.md
+#   sh install.sh --global --codex    append to ~/.codex/AGENTS.md
 #   sh install.sh --global --gemini   ~/.gemini/GEMINI.md
 #   sh install.sh --global --agents   ~/.codex/AGENTS.md
 #
@@ -137,16 +137,16 @@ append() {
 for t in $TARGETS; do
   if [ "$GLOBAL" -eq 1 ]; then
     case "$t" in
-      claude) place SKILL.md "$BASE/.claude/skills/ask-once/SKILL.md" ;;
-      codex) place SKILL.md "$BASE/.agents/skills/ask-once/SKILL.md"; append AGENTS.md "$BASE/.codex/AGENTS.md" ;;
+      claude) append SKILL.md "$BASE/.claude/CLAUDE.md" ;;
+      codex) append AGENTS.md "$BASE/.codex/AGENTS.md" ;;
       gemini) append SKILL.md "$BASE/.gemini/GEMINI.md" ;;
       agents) append AGENTS.md "$BASE/.codex/AGENTS.md" ;;
       cursor) echo "Cursor keeps global rules in its settings: paste the Short version from SKILL.md into Cursor Settings > Rules (User Rules)." ;;
     esac
   else
     case "$t" in
-      claude) place SKILL.md .claude/skills/ask-once/SKILL.md ;;
-      codex) place SKILL.md .agents/skills/ask-once/SKILL.md ;;
+      claude) append SKILL.md CLAUDE.md ;;
+      codex) append AGENTS.md AGENTS.md ;;
       cursor) place .cursor/rules/ask-once.mdc .cursor/rules/ask-once.mdc ;;
       gemini) append SKILL.md GEMINI.md ;;
       agents) append AGENTS.md AGENTS.md ;;
