@@ -26,7 +26,7 @@
 
 ## Output format
 
-Return one fenced code block with the prompt, then at most one line with the defaults or questions, and "Reply go to run it." Leave out empty sections.
+Return one fenced code block with the prompt, then at most one line with the defaults or questions. End with "Reply go to run it." (after a question: "Answer, or reply go for the defaults."). If no prompt can be written without the answer, ask only. Leave out empty sections.
 
 ## Short version
 

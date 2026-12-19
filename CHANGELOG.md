@@ -2,6 +2,13 @@
 
 All notable changes to Ask Once are recorded here.
 
+## Unreleased
+
+- Fixed `install.sh` when run as `curl ... | sh`: it no longer copies the project's own `AGENTS.md` onto itself instead of installing Ask Once.
+- `install.sh --claude` and `--gemini` no longer paste the `SKILL.md` front matter into `CLAUDE.md` and `GEMINI.md`.
+- README downloads use `curl -f`, so a failed download no longer writes "404: Not Found" into a rule file.
+- The output format now says what to reply when a question was asked, and what to do when no prompt can be written without the answer.
+
 ## 1.0.0 - 2026-12-16
 
 - First release.
