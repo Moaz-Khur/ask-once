@@ -188,7 +188,7 @@ The installer writes to the files each tool always reads: `CLAUDE.md`, `AGENTS.m
 Codex reads `~/.codex/AGENTS.md` in every session. Append Ask Once to it:
 
 ```bash
-mkdir -p ~/.codex && curl -s https://raw.githubusercontent.com/Moaz-Khur/ask-once/main/AGENTS.md >> ~/.codex/AGENTS.md
+mkdir -p ~/.codex && curl -fsSL https://raw.githubusercontent.com/Moaz-Khur/ask-once/main/AGENTS.md >> ~/.codex/AGENTS.md
 ```
 
 ### Gemini CLI extension
@@ -200,16 +200,16 @@ gemini extensions install https://github.com/Moaz-Khur/ask-once
 ### Cursor rule
 
 ```bash
-mkdir -p .cursor/rules && curl -o .cursor/rules/ask-once.mdc https://raw.githubusercontent.com/Moaz-Khur/ask-once/main/.cursor/rules/ask-once.mdc
+mkdir -p .cursor/rules && curl -fsSL -o .cursor/rules/ask-once.mdc https://raw.githubusercontent.com/Moaz-Khur/ask-once/main/.cursor/rules/ask-once.mdc
 ```
 
 ### Any coding agent
 
 ```bash
-curl -o AGENTS.md https://raw.githubusercontent.com/Moaz-Khur/ask-once/main/AGENTS.md
+curl -fsSL -o AGENTS.md https://raw.githubusercontent.com/Moaz-Khur/ask-once/main/AGENTS.md
 ```
 
-If you already have an `AGENTS.md`, append instead: `curl -s https://raw.githubusercontent.com/Moaz-Khur/ask-once/main/AGENTS.md >> AGENTS.md`
+If you already have an `AGENTS.md`, append instead: `curl -fsSL https://raw.githubusercontent.com/Moaz-Khur/ask-once/main/AGENTS.md >> AGENTS.md`
 
 ## How to use it
 

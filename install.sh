@@ -25,6 +25,13 @@ set -eu
 
 RAW="https://raw.githubusercontent.com/Moaz-Khur/ask-once/main"
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+# Use files from this checkout only when the script really sits inside the
+# repository. When it is piped into sh ("curl ... | sh"), $0 is "sh" and HERE
+# is the user's own folder, whose AGENTS.md must never be mistaken for ours.
+LOCAL=0
+if [ -f "$HERE/install.sh" ] && [ -f "$HERE/.claude-plugin/plugin.json" ] && [ -f "$HERE/AGENTS.md" ]; then
+  LOCAL=1
+fi
 DRY=0
 GLOBAL=0
 TARGETS=""
@@ -86,7 +93,7 @@ fi
 
 fetch() {
   # fetch <path in repo> <destination>
-  if [ -f "$HERE/$1" ]; then
+  if [ "$LOCAL" -eq 1 ] && [ -f "$HERE/$1" ]; then
     cp "$HERE/$1" "$2"
   elif command -v curl >/dev/null 2>&1; then
     curl -fsSL "$RAW/$1" -o "$2"
@@ -137,18 +144,18 @@ append() {
 for t in $TARGETS; do
   if [ "$GLOBAL" -eq 1 ]; then
     case "$t" in
-      claude) append SKILL.md "$BASE/.claude/CLAUDE.md" ;;
+      claude) append AGENTS.md "$BASE/.claude/CLAUDE.md" ;;
       codex) append AGENTS.md "$BASE/.codex/AGENTS.md" ;;
-      gemini) append SKILL.md "$BASE/.gemini/GEMINI.md" ;;
+      gemini) append AGENTS.md "$BASE/.gemini/GEMINI.md" ;;
       agents) append AGENTS.md "$BASE/.codex/AGENTS.md" ;;
       cursor) echo "Cursor keeps global rules in its settings: paste the Short version from SKILL.md into Cursor Settings > Rules (User Rules)." ;;
     esac
   else
     case "$t" in
-      claude) append SKILL.md CLAUDE.md ;;
+      claude) append AGENTS.md CLAUDE.md ;;
       codex) append AGENTS.md AGENTS.md ;;
       cursor) place .cursor/rules/ask-once.mdc .cursor/rules/ask-once.mdc ;;
-      gemini) append SKILL.md GEMINI.md ;;
+      gemini) append AGENTS.md GEMINI.md ;;
       agents) append AGENTS.md AGENTS.md ;;
     esac
   fi
