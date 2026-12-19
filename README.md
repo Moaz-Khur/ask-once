@@ -232,6 +232,7 @@ Just write the way you normally do. Vague messages are rewritten automatically.
 | [`assets/`](assets/) | Logo and icon |
 | [`.github/check.py`](.github/check.py) | Checks copies, size limits, the installer and the eval cases; CI runs it on every push |
 | [`CHANGELOG.md`](CHANGELOG.md) | Changes by version |
+| [`SECURITY.md`](SECURITY.md) | How to report a problem |
 
 ## Companion
 
